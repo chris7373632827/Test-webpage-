@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konsek Logistik GmbH | Future Transport Solutions</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+          theme: {
+            extend: {
+              colors: {
+                // Unsere monochrome Palette
+                'midnight': '#020617', // Fast schwarz, tiefstes Blau
+                'deep': '#172554',     // Dunkles Unternehmensblau
+                'ocean': '#1e40af',    // Mittelblau
+                'electric': '#3b82f6', // Leuchtendes Akzentblau
+                'sky': '#bae6fd',      // Helles Himmelblau
+                'ice': '#f0f9ff',      // Fast weißes Eisblau (Hintergründe)
+              },
+              boxShadow: {
+                  'neon': '0 0 20px rgba(59, 130, 246, 0.6)', // Leuchtender blauer Schatten
+                  'glass': '0 8px 32px 0 rgba(30, 64, 175, 0.20)',
+              }
+            },
+            fontFamily: {
+                'sans': ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            }
+          }
+        }
+      </script>
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- Special Design CSS --- */
+
+        /* 1. Der "Cyber-Blue" Hintergrund Verlauf */
+        body {
+            background: linear-gradient(to bottom right, #f0f9ff, #dbeafe);
+            color: #172554; /* Standard Text ist dunkelblau, nicht schwarz */
+        }
+
+        /* 2. Verfeinerter Glasmorphismus in Blau */
+        .glass-panel-blue {
+            background: rgba(240, 249, 255, 0.7); /* Eisblau transparent */
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(186, 230, 253, 0.5); /* Sky blue border */
+            box-shadow: 0 8px 32px 0 rgba(23, 37, 84, 0.15); /* Deep blue shadow */
+        }
+
+        /* 3. Hero Hintergrund mit blauem Overlay */
+        .hero-special-bg {
+             /* Ein Bild, aber extrem stark blau eingefärbt */
+            background: linear-gradient(135deg, rgba(2, 6, 23, 0.9) 0%, rgba(30, 64, 175, 0.8) 100%), url('https://images.unsplash.com/photo-1569078706597-d7e979c7015a?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* 4. Leuchtende Inputs */
+        .input-glow:focus {
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.4) !important; /* Electric blue ring */
+            border-color: #3b82f6 !important;
+        }
+
+        /* 5. Formular Animationen */
+        .form-section { display: none; animation: slideInBlue 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+        .form-section.active { display: block; }
+        @keyframes slideInBlue {
+            from { opacity: 0; transform: translateY(20px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* 6. Custom Select Pfeil in Blau */
+        select.blue-select {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%233b82f6' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+            background-position: right 0.5rem center;
+            background-repeat: no-repeat;
+            background-size: 1.5em 1.5em;
+            padding-right: 2.5rem;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased overflow-x-hidden">
+
+    <nav class="fixed w-full z-50 transition-all duration-300 bg-ice/80 backdrop-blur-xl border-b border-sky/30 shadow-glass">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-extrabold tracking-tighter flex items-center group">
+                <span class="text-deep group-hover:text-electric transition">KONSEK</span>
+                <span class="text-electric mx-1">/</span>
+                <span class="text-ocean">LOGISTIK</span>
+            </a>
+            <div class="hidden md:flex items-center space-x-10 font-semibold text-sm uppercase tracking-widest">
+                <a href="#services" class="text-deep hover:text-electric transition-colors relative after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 hover:after:w-full after:bg-electric after:transition-all font-bold">Services</a>
+                <a href="#auftrag" class="text-deep hover:text-electric transition-colors relative after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 hover:after:w-full after:bg-electric after:transition-all font-bold">Flotte</a>
+                <a href="#auftrag" class="bg-gradient-to-r from-ocean to-electric text-white px-8 py-3 rounded-full hover:shadow-neon transform hover:-translate-y-1 transition-all duration-300 font-bold">
+                    Anfrage starten <i class="fas fa-arrow-right ml-2 text-sm"></i>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-special-bg min-h-screen flex items-center justify-center relative px-6">
+        <div class="absolute top-20 left-20 w-72 h-72 bg-electric/30 rounded-full mix-blend-overlay filter blur-3xl animate-pulse"></div>
+        <div class="absolute bottom-20 right-20 w-96 h-96 bg-ocean/40 rounded-full mix-blend-overlay filter blur-3xl animate-pulse animation-delay-2000"></div>
+
+        <div class="text-center max-w-5xl relative z-10" data-aos="zoom-out-up" data-aos-duration="1200">
+            <h4 class="text-sky font-bold uppercase tracking-[0.3em] mb-4">Konsek Logistik GmbH</h4>
+            <h1 class="text-5xl md:text-8xl font-extrabold mb-8 leading-none text-white drop-shadow-lg">
+                <span class="block text-transparent bg-clip-text bg-gradient-to-br from-white to-sky">LOGISTIK</span>
+                <span class="block text-transparent bg-clip-text bg-gradient-to-br from-sky to-electric">NEU DEFINIERT.</span>
+            </h1>
+            <p class="text-xl md:text-2xl mb-12 text-sky/90 font-medium max-w-3xl mx-auto leading-relaxed border-l-4 border-electric pl-6">
+                Wir synchronisieren Ihre Lieferkette. Präzise, digital und kompromisslos zuverlässig in ganz Europa.
+            </p>
+            <div class="flex flex-col md:flex-row justify-center gap-6">
+                <a href="#auftrag" class="group bg-electric text-white border-2 border-electric px-10 py-5 text-lg font-bold rounded-full hover:bg-transparent hover:shadow-neon transition-all duration-300 flex items-center justify-center">
+                    <span>Jetzt Frachtraum buchen</span>
+                    <i class="fas fa-chevron-right ml-3 group-hover:translate-x-2 transition"></i>
+                </a>
+                <a href="#services" class="group bg-transparent text-sky border-2 border-sky/50 px-10 py-5 text-lg font-bold rounded-full hover:border-sky hover:text-white hover:bg-sky/10 transition-all duration-300 flex items-center justify-center">
+                    <span>Unsere Lösungen</span>
+                </a>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce text-electric">
+             <i class="fas fa-arrow-down-long text-3xl"></i>
+        </div>
+    </header>
+
+    <section id="services" class="py-32 container mx-auto px-6 relative z-10">
+        <div class="text-center mb-24" data-aos="fade-up">
+            <h2 class="text-4xl md:text-5xl font-extrabold text-midnight mb-4">
+                Unsere <span class="text-electric">Core-Services</span>
+            </h2>
+             <div class="w-24 h-1.5 bg-gradient-to-r from-ocean to-electric mx-auto rounded-full"></div>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-10">
+            <div class="group glass-panel-blue p-10 rounded-[2rem] hover:border-electric transition-all duration-500 hover:-translate-y-3 hover:shadow-neon relative overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+                <div class="absolute inset-0 bg-gradient-to-br from-electric/0 to-electric/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                
+                <div class="w-20 h-20 bg-gradient-to-br from-ocean to-electric rounded-2xl flex items-center justify-center text-white text-4xl mb-8 shadow-lg shadow-electric/30 group-hover:scale-110 transition-transform">
+                    <i class="fas fa-ship"></i>
+                </div>
+                <h3 class="text-2xl font-extrabold mb-4 text-deep group-hover:text-electric transition-colors">Container & Intermodal</h3>
+                <p class="text-ocean font-medium leading-relaxed">Nahtlose Verbindung zwischen Hafen und Hinterland. Spezialisiert auf Chassis-Umfuhren und Terminal-Logistik (20'/40'/HC).</p>
+            </div>
+
+             <div class="group glass-panel-blue p-10 rounded-[2rem] hover:border-electric transition-all duration-500 hover:-translate-y-3 hover:shadow-neon relative overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+                <div class="absolute inset-0 bg-gradient-to-br from-electric/0 to-electric/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div class="w-20 h-20 bg-gradient-to-br from-ocean to-electric rounded-2xl flex items-center justify-center text-white text-4xl mb-8 shadow-lg shadow-electric/30 group-hover:scale-110 transition-transform">
+                    <i class="fas fa-truck-front"></i>
+                </div>
+                <h3 class="text-2xl font-extrabold mb-4 text-deep group-hover:text-electric transition-colors">Full Truck Load (FTL)</h3>
+                <p class="text-ocean font-medium leading-relaxed">Maximale Kapazität für Ihre Großprojekte. Unsere moderne Tautliner-Flotte steht europaweit für Direktverkehre bereit.</p>
+            </div>
+
+             <div class="group glass-panel-blue p-10 rounded-[2rem] hover:border-electric transition-all duration-500 hover:-translate-y-3 hover:shadow-neon relative overflow-hidden" data-aos="fade-up" data-aos-delay="300">
+                <div class="absolute inset-0 bg-gradient-to-br from-electric/0 to-electric/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div class="w-20 h-20 bg-gradient-to-br from-ocean to-electric rounded-2xl flex items-center justify-center text-white text-4xl mb-8 shadow-lg shadow-electric/30 group-hover:scale-110 transition-transform">
+                    <i class="fas fa-bolt-lightning"></i>
+                </div>
+                <h3 class="text-2xl font-extrabold mb-4 text-deep group-hover:text-electric transition-colors">Blue-Sprint Express</h3>
+                <p class="text-ocean font-medium leading-relaxed">Wenn jede Minute zählt. Dedizierte Kurierfahrzeuge für Ihre zeitkritischsten Sendungen ohne Umladung.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="auftrag" class="py-32 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-ice via-sky/20 to-ocean/10 -z-20"></div>
+        <div class="absolute top-1/4 right-0 w-[800px] h-[800px] bg-electric/20 rounded-full mix-blend-multiply filter blur-[120px] opacity-40 animate-blob -z-10"></div>
+        <div class="absolute bottom-0 left-0 w-[600px] h-[600px] bg-ocean/30 rounded-full mix-blend-multiply filter blur-[100px] opacity-40 animate-blob animation-delay-4000 -z-10"></div>
+
+
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="max-w-5xl mx-auto" data-aos="zoom-in-up">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-extrabold text-midnight mb-4">Transport konfigurieren</h2>
+                    <p class="text-ocean text-xl font-medium">Starten Sie Ihre digitale Preisanfrage bei Konsek Logistik.</p>
+                </div>
+
+                <div class="glass-panel-blue rounded-[2.5rem] p-8 md:p-16 shadow-glass border-t-4 border-t-electric">
+                    <form id="transportForm" class="space-y-10">
+                        
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div class="group relative">
+                                <label class="block text-sm font-extrabold text-deep mb-3 uppercase tracking-wider ml-1">Firma / Name</label>
+                                <div class="relative">
+                                    <i class="fas fa-building absolute left-5 top-1/2 -translate-y-1/2 text-electric/70 text-lg"></i>
+                                    <input type="text" class="input-glow w-full pl-14 pr-6 py-5 bg-ice/80 rounded-2xl border-2 border-sky text-deep font-bold placeholder-ocean/50 outline-none transition-all" placeholder="Ihre Firma GmbH">
+                                </div>
+                            </div>
+                            <div class="group relative">
+                                <label class="block text-sm font-extrabold text-deep mb-3 uppercase tracking-wider ml-1">E-Mail für Angebot</label>
+                                <div class="relative">
+                                    <i class="fas fa-at absolute left-5 top-1/2 -translate-y-1/2 text-electric/70 text-lg"></i>
+                                    <input type="email" class="input-glow w-full pl-14 pr-6 py-5 bg-ice/80 rounded-2xl border-2 border-sky text-deep font-bold placeholder-ocean/50 outline-none transition-all" placeholder="name@konsek-logistik.de">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-gradient-to-r from-ocean/10 to-electric/10 p-8 rounded-3xl border-2 border-electric/30 relative overflow-hidden">
+                             <div class="absolute -right-10 -top-10 text-9xl text-electric/5 z-0"><i class="fas fa-cubes"></i></div>
+                            <label class="block text-2xl font-extrabold text-deep mb-6 relative z-10">
+                                <i class="fas fa-hand-pointer text-electric mr-3 animate-pulse"></i> Wählen Sie Ihr Transportgut:
+                            </label>
+                            <select id="transportType" onchange="toggleFormFields()" class="blue-select input-glow w-full px-6 py-5 rounded-2xl border-2 border-electric bg-ice text-deep font-extrabold outline-none cursor-pointer text-xl shadow-sm relative z-10 transition-all hover:shadow-neon">
+                                <option value="none" class="text-ocean">-- Bitte Kategorie wählen --</option>
+                                <option value="container" class="font-bold">⚓ Seefracht Container (Chassis)</option>
+                                <option value="sattel" class="font-bold">🚛 Standard Planen-LKW / FTL</option>
+                                <option value="sprint" class="font-bold">🚀 Kurier / Express (Sprinter)</option>
+                            </select>
+                        </div>
+
+                        <div id="containerFields" class="form-section bg-ice p-10 rounded-[2rem] border-2 border-sky shadow-inner relative">
+                            <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-ocean to-sky"></div>
+                            <h3 class="font-extrabold text-deep text-2xl mb-8 flex items-center"><i class="fas fa-ship text-electric mr-4 text-3xl"></i> Container Spezifikationen</h3>
+                            <div class="grid md:grid-cols-2 gap-8">
+                                <div>
+                                    <label class="block text-sm font-bold text-deep mb-3">Container Typ</label>
+                                    <select class="blue-select input-glow w-full px-5 py-4 rounded-xl border border-sky bg-white text-deep font-semibold focus:ring-electric">
+                                        <option>20' Standard</option>
+                                        <option>40' Standard</option>
+                                        <option>40' High Cube</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold text-deep mb-3">Bruttogewicht (kg)</label>
+                                    <input type="number" class="input-glow w-full px-5 py-4 rounded-xl border border-sky bg-white text-deep font-semibold placeholder-ocean/50" placeholder="z.B. 22500">
+                                </div>
+                                <div class="md:col-span-2 p-6 bg-sky/20 rounded-2xl border border-sky">
+                                    <span class="block text-lg font-bold text-deep mb-4">Auftragsmodus wählen:</span>
+                                    <div class="flex flex-col md:flex-row gap-4">
+                                        <label class="flex-1 relative cursor-pointer group">
+                                            <input type="radio" name="cont_type" class="peer sr-only">
+                                            <div class="p-4 bg-white border-2 border-sky rounded-xl flex items-center transition-all peer-checked:border-electric peer-checked:bg-electric/10 peer-checked:shadow-md group-hover:border-electric/50">
+                                                <div class="w-6 h-6 border-2 border-ocean rounded-full mr-4 flex items-center justify-center peer-checked:border-electric peer-checked:bg-electric">
+                                                    <div class="w-2 h-2 bg-white rounded-full opacity-0 peer-checked:opacity-100"></div>
+                                                </div>
+                                                <span class="text-deep font-bold">Einfache Zustellung (One-Way)</span>
+                                            </div>
+                                        </label>
+                                        <label class="flex-1 relative cursor-pointer group">
+                                            <input type="radio" name="cont_type" class="peer sr-only">
+                                            <div class="p-4 bg-white border-2 border-sky rounded-xl flex items-center transition-all peer-checked:border-electric peer-checked:bg-electric/10 peer-checked:shadow-md group-hover:border-electric/50">
+                                                <div class="w-6 h-6 border-2 border-ocean rounded-full mr-4 flex items-center justify-center peer-checked:border-electric peer-checked:bg-electric">
+                                                    <div class="w-2 h-2 bg-white rounded-full opacity-0 peer-checked:opacity-100"></div>
+                                                </div>
+                                                <span class="text-deep font-bold">Umfuhr (Round-Trip)</span>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="sattelFields" class="form-section bg-ice p-10 rounded-[2rem] border-2 border-sky shadow-inner relative">
+                            <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-deep to-electric"></div>
+                            <h3 class="font-extrabold text-deep text-2xl mb-8 flex items-center"><i class="fas fa-truck-moving text-electric mr-4 text-3xl"></i> LKW & Ladung</h3>
+                            <div class="grid md:grid-cols-3 gap-8">
+                                <div>
+                                    <label class="block text-sm font-bold text-deep mb-3">Lademeter (LDM)</label>
+                                    <input type="number" step="0.1" class="input-glow w-full px-5 py-4 rounded-xl border border-sky bg-white text-deep font-semibold placeholder-ocean/50" placeholder="z.B. 13.6">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold text-deep mb-3">Anzahl Paletten</label>
+                                    <input type="number" class="input-glow w-full px-5 py-4 rounded-xl border border-sky bg-white text-deep font-semibold placeholder-ocean/50" placeholder="z.B. 33">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold text-deep mb-3">Stapelbar?</label>
+                                    <select class="blue-select input-glow w-full px-5 py-4 rounded-xl border border-sky bg-white text-deep font-semibold">
+                                        <option>Nein, nicht stapelbar</option>
+                                        <option>Ja, stapelbar</option>
+                                    </select>
+                                </div>
+                                <div class="md:col-span-3 pt-6 border-t border-sky/30">
+                                    <span class="block text-lg font-bold text-deep mb-4">Zusatzanforderungen (Optional)</span>
+                                    <div class="flex flex-wrap gap-6">
+                                        <label class="inline-flex items-center cursor-pointer group">
+                                             <input type="checkbox" class="peer sr-only">
+                                             <div class="w-7 h-7 border-2 border-ocean rounded flex items-center justify-center transition-all peer-checked:bg-electric peer-checked:border-electric group-hover:border-electric">
+                                                <i class="fas fa-check text-white opacity-0 peer-checked:opacity-100 text-sm"></i>
+                                             </div>
+                                             <span class="ml-3 text-deep font-bold group-hover:text-electric transition">Hebebühne benötigt</span>
+                                        </label>
+                                        <label class="inline-flex items-center cursor-pointer group">
+                                             <input type="checkbox" class="peer sr-only">
+                                             <div class="w-7 h-7 border-2 border-ocean rounded flex items-center justify-center transition-all peer-checked:bg-electric peer-checked:border-electric group-hover:border-electric">
+                                                <i class="fas fa-check text-white opacity-0 peer-checked:opacity-100 text-sm"></i>
+                                             </div>
+                                             <span class="ml-3 text-deep font-bold group-hover:text-electric transition">Palettentausch</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="sprintFields" class="form-section bg-ice p-10 rounded-[2rem] border-2 border-sky shadow-inner relative">
+                             <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-electric to-sky"></div>
+                            <h3 class="font-extrabold text-deep text-2xl mb-4 flex items-center"><i class="fas fa-bolt text-electric mr-4 text-3xl"></i> Express / Sonderfahrt</h3>
+                            <div class="bg-electric/10 border-l-8 border-electric p-5 rounded-r-xl mb-8 flex items-start">
+                                <i class="fas fa-info-circle text-electric text-2xl mr-4 mt-1"></i>
+                                <div>
+                                    <h4 class="font-bold text-deep text-lg">Kapazitätshinweis</h4>
+                                    <p class="text-ocean font-medium">Expressfahrzeuge sind limitiert auf max. 8-10 Stellplätze und ca. 1.200 kg Zuladung.</p>
+                                </div>
+                            </div>
+                            <div class="grid md:grid-cols-2 gap-8">
+                                <div>
+                                    <label class="block text-sm font-bold text-deep mb-3"><i class="far fa-clock text-electric mr-2"></i> Späteste Abholung</label>
+                                    <input type="datetime-local" class="input-glow w-full px-5 py-4 rounded-xl border border-sky bg-white text-deep font-semibold">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold text-deep mb-3"><i class="far fa-clock text-electric mr-2"></i> Späteste Zustellung</label>
+                                    <input type="datetime-local" class="input-glow w-full px-5 py-4 rounded-xl border border-sky bg-white text-deep font-semibold">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-deep/5 p-8 rounded-[2rem] border border-deep/10">
+                             <h3 class="font-extrabold text-deep text-xl mb-8 flex items-center uppercase tracking-wider"><i class="fas fa-map-signs text-electric mr-3"></i> Routenplanung</h3>
+                            <div class="grid md:grid-cols-2 gap-8 relative">
+                                <div class="hidden md:block absolute left-1/2 top-1/2 -translate-y-1/2 -translate-x-1/2 text-electric text-3xl z-0 opacity-50">
+                                    <i class="fas fa-chevron-right"></i><i class="fas fa-chevron-right"></i><i class="fas fa-chevron-right"></i>
+                                </div>
+
+                                <div class="relative z-10">
+                                    <label class="block text-sm font-extrabold text-deep mb-3 uppercase tracking-wider pl-1"><i class="fas fa-location-dot text-electric mr-2"></i> Von (PLZ / Ort)</label>
+                                    <input type="text" class="input-glow w-full pl-6 pr-6 py-5 bg-white rounded-2xl border-2 border-sky text-deep font-bold placeholder-ocean/50 outline-none transition-all shadow-sm" placeholder="z.B. 20457 Hamburg">
+                                </div>
+                                <div class="relative z-10">
+                                    <label class="block text-sm font-extrabold text-deep mb-3 uppercase tracking-wider pl-1"><i class="fas fa-flag-checkered text-electric mr-2"></i> Nach (PLZ / Ort)</label>
+                                    <input type="text" class="input-glow w-full pl-6 pr-6 py-5 bg-white rounded-2xl border-2 border-sky text-deep font-bold placeholder-ocean/50 outline-none transition-all shadow-sm" placeholder="z.B. 80331 München">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-8">
+                            <button type="button" onclick="alert('Simulation: Anfrage an Konsek Logistik gesendet!')" class="group relative w-full flex justify-center py-6 px-8 border-0 border-transparent text-xl font-extrabold rounded-[2rem] text-white bg-gradient-to-r from-ocean via-electric to-ocean bg-[length:200%_auto] hover:bg-right transition-all duration-500 shadow-neon overflow-hidden focus:outline-none focus:ring-4 focus:ring-electric/50 active:scale-[0.98]">
+                                <span class="relative z-10 flex items-center">
+                                    Unverbindliches Angebot anfordern 
+                                    <i class="fas fa-paper-plane ml-4 text-2xl group-hover:translate-x-2 group-hover:-translate-y-1 transition-transform"></i>
+                                </span>
+                                <div class="absolute top-0 -left-[100%] w-full h-full bg-gradient-to-r from-transparent via-white/30 to-transparent transform -skew-x-12 transition-all duration-1000 group-hover:left-[100%]"></div>
+                            </button>
+                            <p class="text-center text-ocean mt-6 font-medium flex items-center justify-center">
+                                <i class="fas fa-shield-alt mr-2"></i> Ihre Daten werden SSL-verschlüsselt übertragen.
+                            </p>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-midnight text-sky py-20 relative overflow-hidden">
+        <div class="absolute bottom-0 left-0 w-full h-full bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MCIgaGVpZ2h0PSI1MCIgdmlld0JveD0iMCAwIDUwIDUwIj48ZyBmaWxsPSIjMWU0MGFmIiBvcGFjaXR5PSIwLjA1Ij48Y2lyY2xlIGN4PSIyNSIgY3k9IjI1IiByPSIyMCIvPjwvZz48L3N2Zz4=')] opacity-20"></div>
+        
+        <div class="container mx-auto px-6 relative z-10 grid md:grid-cols-4 gap-16">
+            <div class="col-span-2">
+                 <a href="#" class="text-3xl font-extrabold tracking-tighter flex items-center mb-6">
+                    <span class="text-white">KONSEK</span>
+                    <span class="text-electric mx-1">/</span>
+                    <span class="text-ocean">LOGISTIK</span>
+                </a>
+                <p class="text-sky/70 text-lg max-w-md mb-8 leading-relaxed font-medium">
+                    Wir definieren Logistik neu durch digitale Präzision und blaues Blut für den Transport. Ihr zuverlässiger Partner auf Europas Straßen und Meeren.
+                </p>
+                <div class="flex space-x-4">
+                    <a href="#" class="w-12 h-12 bg-deep/50 border border-electric/30 flex items-center justify-center rounded-full text-electric hover:bg-electric hover:text-white hover:shadow-neon transition-all"><i class="fab fa-linkedin-in text-xl"></i></a>
+                    <a href="#" class="w-12 h-12 bg-deep/50 border border-electric/30 flex items-center justify-center rounded-full text-electric hover:bg-electric hover:text-white hover:shadow-neon transition-all"><i class="fab fa-xing text-xl"></i></a>
+                </div>
+            </div>
+            <div>
+                <h5 class="font-extrabold text-white mb-8 uppercase tracking-widest text-sm">Navigation</h5>
+                <ul class="space-y-4 font-bold">
+                    <li><a href="#hero" class="hover:text-electric transition flex items-center"><i class="fas fa-chevron-right text-electric text-xs mr-3"></i> Home</a></li>
+                    <li><a href="#services" class="hover:text-electric transition flex items-center"><i class="fas fa-chevron-right text-electric text-xs mr-3"></i> Services</a></li>
+                    <li><a href="#auftrag" class="hover:text-electric transition flex items-center"><i class="fas fa-chevron-right text-electric text-xs mr-3"></i> Frachtanfrage</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-extrabold text-white mb-8 uppercase tracking-widest text-sm">Rechtliches & Kontakt</h5>
+                <ul class="space-y-4 font-medium text-sky/80">
+                    <li><a href="#" class="hover:text-electric transition">Impressum</a></li>
+                    <li><a href="#" class="hover:text-white transition">Datenschutzerklärung</a></li>
+                    <li><a href="#" class="hover:text-white transition">AGB / ADSp</a></li>
+                    <li class="pt-4 flex items-center font-bold text-white"><i class="fas fa-phone-alt text-electric mr-3"></i> +49 (0) 40 123 456 789</li>
+                </ul>
+            </div>
+        </div>
+        <div class="container mx-auto px-6 mt-20 pt-8 border-t border-deep/30 text-center text-sky/50 font-bold text-sm flex flex-col md:flex-row justify-between items-center">
+            <p>&copy; 2023 Konsek Logistik GmbH. Alle Rechte vorbehalten.</p>
+            <p class="mt-4 md:mt-0">Designed with <i class="fas fa-heart text-electric mx-1"></i> in Blue.</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS Animation Library with custom settings for smoother feel
+        AOS.init({
+            offset: 80,
+            duration: 1000,
+            easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
+            once: true,
+            mirror: false,
+            anchorPlacement: 'top-bottom',
+        });
+
+        // Logik für das komplexe Formular (Identisch, aber mit neuen Klassen)
+        function toggleFormFields() {
+            const type = document.getElementById('transportType').value;
+            
+            // Reset: Alle verstecken
+            document.querySelectorAll('.form-section').forEach(el => {
+                el.classList.remove('active');
+            });
+
+            // Passende Sektion anzeigen
+            if (type === 'container') {
+                document.getElementById('containerFields').classList.add('active');
+            } else if (type === 'sattel') {
+                document.getElementById('sattelFields').classList.add('active');
+            } else if (type === 'sprint') {
+                document.getElementById('sprintFields').classList.add('active');
+            }
+            
+            // Refresh AOS um Layout-Verschiebungen zu korrigieren
+            setTimeout(() => { AOS.refresh(); }, 300);
+        }
+    </script>
+</body>
+</html>
